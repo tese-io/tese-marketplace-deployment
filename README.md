@@ -1,43 +1,70 @@
-# Tese Marketplace - Deployment Repository
+# Tese Marketplace Kubernetes Deployment
 
-This repository contains Kubernetes deployment configurations, documentation, and scripts for the Tese Marketplace.
+Production-ready Kubernetes deployment configuration for the Tese Marketplace platform with HTTPS support and Traefik ingress controller.
 
-## Structure
-
-```
-├── k8s/          # Kubernetes deployment files
-├── docs/         # Documentation and guides
-├── scripts/      # Deployment and utility scripts
-└── README.md     # This file
-```
-
-## Quick Setup (Everything)
+## 🚀 Quick Start
 
 ```bash
-./scripts/setup-all.sh
+cd k8s/
+./deploy.sh
 ```
 
-## Individual Scripts
+## 📁 Project Structure
 
-```bash
-# Setup source code only
-./scripts/setup-source.sh
-
-# Deploy to Kubernetes only  
-./scripts/deploy.sh
+```
+├── k8s/                          # Kubernetes configurations
+│   ├── deployments/              # Application deployments
+│   │   ├── backend-deployment.yaml
+│   │   ├── storefront-deployment.yaml
+│   │   └── vendor-panel-deployment.yaml
+│   ├── ingress/                  # Ingress configurations
+│   │   ├── ingress-https.yaml    # HTTPS ingress (production)
+│   │   └── ingress-http.yaml     # HTTP ingress (development)
+│   ├── deploy.sh                 # Main deployment script
+│   ├── services.yaml             # Service definitions
+│   ├── namespace.yaml            # Namespace configuration
+│   └── README.md                 # Detailed deployment guide
+├── scripts/                      # Utility scripts
+│   ├── tese-cli.js              # CLI management tool
+│   ├── maintenance.sh           # Maintenance utilities
+│   └── package.json             # Script dependencies
+└── docs/                        # Documentation
+    ├── admin/                   # Admin guides
+    └── guides/                  # User guides
 ```
 
-## Components
+## ✅ Features
 
-- **K8s**: Contains all Kubernetes YAML files
-- **Docs**: Complete documentation for setup and troubleshooting
-- **Scripts**: Automated deployment and management scripts
+- **🔒 HTTPS Support**: Automatic SSL certificates via Cloudflare
+- **🚀 Traefik Ingress**: Modern ingress controller with load balancing
+- **📦 Microservices**: Separate deployments for backend, storefront, and vendor panel
+- **🔄 Auto-deployment**: One-command deployment with health checks
+- **📊 Monitoring**: Built-in health checks and status monitoring
+- **🛡️ Security**: CORS configuration and security headers
 
-## Source Code
+## 🌐 Live URLs
 
-The source code is automatically cloned from your forked repositories:
-- **Backend**: `tese-io/mercur` (your MercurJS fork)
-- **Storefront**: `tese-io/b2c-marketplace-storefront` (your storefront fork)  
-- **Vendor Panel**: `tese-io/vendor-panel` (your vendor panel fork)
+- **Storefront**: https://marketplace.tese.io
+- **Backend API**: https://api.marketplace.tese.io
+- **Vendor Panel**: https://vendor.marketplace.tese.io
 
-Source will be installed to: `/root/mercur/tese-marketplace-source`
+## 📖 Documentation
+
+- [Detailed Deployment Guide](k8s/README.md) - Complete setup instructions
+- [Admin Guide](docs/admin/) - Administrative documentation
+- [User Guides](docs/guides/) - End-user documentation
+
+## 🔧 Requirements
+
+- Kubernetes cluster (RKE2 recommended)
+- kubectl configured
+- Traefik ingress controller
+- Cloudflare DNS (for SSL)
+
+## 🚀 Deployment Status
+
+✅ **Production Ready** - All services deployed and tested with HTTPS support.
+
+---
+
+For detailed deployment instructions, see [k8s/README.md](k8s/README.md)

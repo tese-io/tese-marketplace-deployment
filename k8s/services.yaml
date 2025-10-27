@@ -1,0 +1,72 @@
+# ClusterIP Services for internal communication
+# These services are used by the ingress to route traffic to pods
+apiVersion: v1
+kind: Service
+metadata:
+  name: tese-backend-service
+  namespace: tese-marketplace
+  labels:
+    app: marketplace-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: marketplace-backend
+  ports:
+  - name: http
+    port: 9000
+    targetPort: 9000
+    protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketplace-backend-service
+  namespace: tese-marketplace
+  labels:
+    app: marketplace-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: marketplace-backend
+  ports:
+  - name: http
+    port: 9000
+    targetPort: 9000
+    protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tese-storefront-service
+  namespace: tese-marketplace
+  labels:
+    app: tese-storefront
+spec:
+  type: ClusterIP
+  selector:
+    app: tese-storefront
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tese-vendor-panel-service
+  namespace: tese-marketplace
+  labels:
+    app: tese-vendor-panel
+spec:
+  type: ClusterIP
+  selector:
+    app: tese-vendor-panel
+  ports:
+  - name: http
+    port: 7001
+    targetPort: 7001
+    protocol: TCP
